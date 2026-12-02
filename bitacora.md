@@ -246,3 +246,29 @@ En un arreglo, shift puede requerir el desplazamiento de los elementos restantes
 
 Las estructuras de datos deben seleccionarse de acuerdo con las operaciones que necesita realizar el sistema. Una cola enlazada es apropiada para gestionar turnos siguiendo el principio FIFO.
 
+### Medición de rendimiento
+
+Se realizaron pruebas con 100.000 turnos utilizando una cola enlazada y un arreglo tradicional en Node.js sobre Fedora KDE.
+
+| Operación | Tiempo obtenido |
+|---|---:|
+| Cola - Encolar | 6,798 ms |
+| Cola - Desencolar | 1,544 ms |
+| Array - Push | 3,332 ms |
+| Array - Shift | 868,113 ms |
+| Total cola enlazada | 8,342 ms |
+| Total arreglo | 871,445 ms |
+
+### Análisis de resultados
+
+El arreglo fue más rápido al insertar elementos. Sin embargo, al retirar los elementos, la cola enlazada fue aproximadamente 562 veces más rápida.
+
+Esto sucede porque la cola modifica directamente la referencia al siguiente nodo, mientras que shift puede requerir el desplazamiento de los elementos restantes.
+
+En esta medición, la cola enlazada redujo el tiempo total de ejecución en aproximadamente un 99,04 %.
+
+### Conclusión
+
+La cola enlazada es más conveniente para gestionar los turnos de Patitas, debido a que las operaciones de entrada y salida tienen complejidad O(1).
+
+Los tiempos corresponden a una ejecución experimental y pueden variar según el hardware, el motor de JavaScript y las condiciones del sistema.
