@@ -153,3 +153,96 @@ Se modifica la cabeza, pero la cola permanece igual.
 ### Aprendizaje
 
 Mantener referencias a la cabeza y a la cola permite insertar elementos en tiempo constante, independientemente de la cantidad de nodos existentes.
+
+
+## MiniReto 5: Cola FIFO
+
+### Objetivo
+
+Implementar una cola basada en nodos para gestionar los turnos de la clínica veterinaria Patitas.
+
+### Estado inicial
+
+    frente = null
+    final = null
+    cantidad = 0
+
+### Encolar a Lola
+
+    frente, final → [Lola] → null
+
+    cantidad = 1
+
+El frente y el final apuntan al mismo nodo.
+
+### Encolar a Toby
+
+    frente → [Lola] → [Toby] → null
+                        ↑
+                       final
+
+    cantidad = 2
+
+### Encolar a Mía
+
+    frente → [Lola] → [Toby] → [Mía] → null
+                                 ↑
+                                final
+
+    cantidad = 3
+
+### Desencolar
+
+Sale Lola porque fue la primera en llegar.
+
+    frente → [Toby] → [Mía] → null
+                        ↑
+                       final
+
+    cantidad = 2
+
+La referencia frente pasa al siguiente nodo. No es necesario recorrer la cola ni mover los demás elementos.
+
+### Principio FIFO
+
+El primer elemento que entra es el primero que sale. Esto permite respetar el orden de llegada de las mascotas.
+
+### Análisis de complejidad
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar / push | O(1) | O(1) amortizado |
+| Desencolar / shift | O(1) | O(n) |
+| Ver frente | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
+| Verificar si está vacía | O(1) | O(1) |
+| Retirar todos los elementos | O(n) | O(n²) |
+
+### Medición de rendimiento
+
+Se utilizaron 100.000 turnos iguales para ambas estructuras y console.time para medir el tiempo de ejecución.
+
+| Operación | Tiempo obtenido |
+|---|---|
+| Cola - Encolar | Pendiente |
+| Cola - Desencolar | Pendiente |
+| Array - Push | Pendiente |
+| Array - Shift | Pendiente |
+
+### Explicación
+
+La cola enlazada permite retirar el primer nodo modificando la referencia frente. No necesita recorrer ni desplazar los demás elementos.
+
+En un arreglo, shift puede requerir el desplazamiento de los elementos restantes. Al repetir esta operación muchas veces, el trabajo aumenta de manera cuadrática en el modelo convencional.
+
+### Casos borde
+
+- Desencolar una cola vacía devuelve null.
+- Al insertar el primer nodo, frente y final apuntan al mismo objeto.
+- Al retirar el último nodo, frente y final quedan en null.
+- La cola puede reutilizarse después de quedar vacía.
+
+### Aprendizaje
+
+Las estructuras de datos deben seleccionarse de acuerdo con las operaciones que necesita realizar el sistema. Una cola enlazada es apropiada para gestionar turnos siguiendo el principio FIFO.
+
