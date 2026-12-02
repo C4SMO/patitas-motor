@@ -19,9 +19,9 @@ Vacunación    Control      Limpieza
 
 ### Funcionamiento
 
-Cada nodo contiene dos propiedades: dato y siguiente. La primera almacena la información de la atención clínica y la segunda contiene la referencia al próximo nodo.
+Cada nodo contiene dos propiedades: `dato` y `siguiente`. La primera almacena la información de la atención clínica y la segunda contiene la referencia al próximo nodo.
 
-Para recorrer el historial utilizamos un ciclo while que comienza en la cabeza y avanza hasta encontrar null.
+Para recorrer el historial utilizamos un ciclo `while` que comienza en la cabeza y avanza hasta encontrar `null`.
 
 ### Pérdida de un enlace
 
@@ -34,36 +34,58 @@ cabeza
 [Nodo 2] ---> [Nodo 3] ---> null
 ```
 
-Al asignar null a nodo1.siguiente, el recorrido solamente muestra la primera atención.
+Al asignar `null` a `nodo1.siguiente`, el recorrido solamente muestra la primera atención.
 
 Esto ocurre porque se pierde la conexión con el segundo nodo. Los otros nodos siguen existiendo, pero ya no podemos acceder a ellos desde la cabeza.
 
-### Resultados esperados
+### Análisis de complejidad
+
+| Operación | Complejidad |
+|---|---|
+| Crear un nodo | O(1) |
+| Enlazar dos nodos conocidos | O(1) |
+| Recorrer todos los nodos | O(n) |
+| Calcular el costo total | O(n) |
+
+### Resultados obtenidos
 
 - Atenciones registradas: 3.
 - Costo total: $275.000.
 - Recorrido sin índices ni arreglos.
-- Simulación de pérdida de enlace.
+- Simulación correcta de pérdida de enlace.
+- Ejecución sin errores.
 
 ### Aprendizaje
 
 Una lista enlazada depende de las referencias entre sus nodos. Si modificamos incorrectamente una referencia, podemos perder el acceso a una parte de la cadena.
 
+También aprendí a separar la definición de una clase de su utilización mediante `module.exports` y `require`.
+
+---
+
 ## MiniReto 2: Lista enlazada
+
+### Objetivo
+
+Construir una lista enlazada que permita agregar elementos al inicio y al final sin necesidad de recorrer todos los nodos.
 
 ### Caso 1: Agregar al final de una lista vacía
 
 Antes:
 
-    cabeza = null
-    cola = null
-    tamanio = 0
+```text
+cabeza = null
+cola = null
+tamanio = 0
+```
 
 Después:
 
-    cabeza → [A] → null
-    cola   → [A]
-    tamanio = 1
+```text
+cabeza, cola → [A] → null
+
+tamanio = 1
+```
 
 La cabeza y la cola apuntan al mismo nodo.
 
@@ -71,29 +93,41 @@ La cabeza y la cola apuntan al mismo nodo.
 
 Antes:
 
-    cabeza, cola → [A] → null
+```text
+cabeza, cola → [A] → null
+```
 
 Después:
 
-    cabeza → [A] → [B] → null
-                    ↑
-                   cola
+```text
+cabeza → [A] → [B] → null
+                ↑
+               cola
 
-Se modifica el siguiente de la antigua cola y se actualiza la cola.
+tamanio = 2
+```
+
+Se modifica la propiedad `siguiente` de la antigua cola y se actualiza la referencia de la cola.
 
 ### Caso 3: Agregar al final de una lista con varios nodos
 
 Antes:
 
-    cabeza → [A] → [B] → null
-                    ↑
-                   cola
+```text
+cabeza → [A] → [B] → null
+                ↑
+               cola
+```
 
 Después:
 
-    cabeza → [A] → [B] → [C] → null
-                            ↑
-                           cola
+```text
+cabeza → [A] → [B] → [C] → null
+                      ↑
+                     cola
+
+tamanio = 3
+```
 
 No es necesario recorrer toda la lista porque tenemos una referencia al último nodo.
 
@@ -101,12 +135,19 @@ No es necesario recorrer toda la lista porque tenemos una referencia al último 
 
 Antes:
 
-    cabeza = null
-    cola = null
+```text
+cabeza = null
+cola = null
+tamanio = 0
+```
 
 Después:
 
-    cabeza, cola → [A] → null
+```text
+cabeza, cola → [A] → null
+
+tamanio = 1
+```
 
 Ambas referencias apuntan al nuevo nodo.
 
@@ -114,29 +155,49 @@ Ambas referencias apuntan al nuevo nodo.
 
 Antes:
 
-    cabeza, cola → [A] → null
+```text
+cabeza, cola → [A] → null
+```
 
 Después:
 
-    cabeza → [B] → [A] → null
-                    ↑
-                   cola
+```text
+cabeza → [B] → [A] → null
+                ↑
+               cola
 
-El nuevo nodo apunta a la antigua cabeza.
+tamanio = 2
+```
+
+El nuevo nodo apunta a la antigua cabeza y después se actualiza la referencia de la cabeza.
 
 ### Caso 6: Agregar al inicio de una lista con varios nodos
 
 Antes:
 
-    cabeza → [B] → [A] → null
+```text
+cabeza → [B] → [A] → null
+                ↑
+               cola
+```
 
 Después:
 
-    cabeza → [C] → [B] → [A] → null
-                            ↑
-                           cola
+```text
+cabeza → [C] → [B] → [A] → null
+                      ↑
+                     cola
+
+tamanio = 3
+```
 
 Se modifica la cabeza, pero la cola permanece igual.
+
+### Funcionamiento de los callbacks
+
+El método `recorrer(callback)` recibe una función como parámetro y la ejecuta por cada dato almacenado en la lista.
+
+Esto permite reutilizar el recorrido para imprimir información, realizar cálculos o convertir los datos en un arreglo.
 
 ### Análisis de complejidad
 
@@ -145,67 +206,155 @@ Se modifica la cabeza, pero la cola permanece igual.
 | constructor | O(1) | Inicializa tres propiedades. |
 | agregarAlFinal | O(1) | Accede directamente a la cola. |
 | agregarAlInicio | O(1) | Accede directamente a la cabeza. |
-| recorrer | O(n) | Visita todos los nodos. |
-| aArreglo | O(n) | Copia los datos de cada nodo. |
+| recorrer | O(n) | Visita todos los nodos, suponiendo un callback O(1). |
+| aArreglo | O(n) | Agrega los datos de cada nodo a un arreglo. |
 | estaVacia | O(1) | Consulta el tamaño. |
 | obtenerTamanio | O(1) | Devuelve el tamaño almacenado. |
+
+### Resultados de las pruebas
+
+| Prueba | Resultado |
+|---|---|
+| Agregar al final de una lista vacía | OK |
+| Agregar al final con un nodo | OK |
+| Agregar al final con varios nodos | OK |
+| Agregar al inicio de una lista vacía | OK |
+| Agregar al inicio con un nodo | OK |
+| Agregar al inicio con varios nodos | OK |
+| Recorrido mediante callback | OK |
+
+Todas las pruebas fueron superadas. Se comprobó que las referencias a la cabeza y a la cola, el tamaño y el orden de los nodos son correctos.
 
 ### Aprendizaje
 
 Mantener referencias a la cabeza y a la cola permite insertar elementos en tiempo constante, independientemente de la cantidad de nodos existentes.
 
+También aprendí que los callbacks permiten entregar una función como argumento de otra función, facilitando la reutilización del código.
+
+---
+
+## MiniReto 3
+
+Pendiente de documentación e implementación verificada.
+
+---
+
+## MiniReto 4
+
+Pendiente de documentación e implementación verificada.
+
+---
 
 ## MiniReto 5: Cola FIFO
 
 ### Objetivo
 
-Implementar una cola basada en nodos para gestionar los turnos de la clínica veterinaria Patitas.
+Implementar una cola basada en nodos para gestionar los turnos de la clínica veterinaria Patitas, respetando el orden de llegada de las mascotas.
 
 ### Estado inicial
 
-    frente = null
-    final = null
-    cantidad = 0
+```text
+frente = null
+final = null
+cantidad = 0
+```
 
 ### Encolar a Lola
 
-    frente, final → [Lola] → null
+```text
+frente, final → [Lola] → null
 
-    cantidad = 1
+cantidad = 1
+```
 
 El frente y el final apuntan al mismo nodo.
 
 ### Encolar a Toby
 
-    frente → [Lola] → [Toby] → null
-                        ↑
-                       final
+```text
+frente → [Lola] → [Toby] → null
+                    ↑
+                   final
 
-    cantidad = 2
+cantidad = 2
+```
+
+Se conecta el nuevo nodo con el último nodo existente y se actualiza la referencia `final`.
 
 ### Encolar a Mía
 
-    frente → [Lola] → [Toby] → [Mía] → null
-                                 ↑
-                                final
+```text
+frente → [Lola] → [Toby] → [Mía] → null
+                             ↑
+                            final
 
-    cantidad = 3
+cantidad = 3
+```
+
+La referencia `frente` permanece igual y la referencia `final` apunta al nuevo nodo.
 
 ### Desencolar
 
 Sale Lola porque fue la primera en llegar.
 
-    frente → [Toby] → [Mía] → null
-                        ↑
-                       final
+```text
+frente → [Toby] → [Mía] → null
+                    ↑
+                   final
 
-    cantidad = 2
+cantidad = 2
+```
 
-La referencia frente pasa al siguiente nodo. No es necesario recorrer la cola ni mover los demás elementos.
+La referencia `frente` pasa al siguiente nodo. No es necesario recorrer la cola ni mover los demás elementos.
 
 ### Principio FIFO
 
-El primer elemento que entra es el primero que sale. Esto permite respetar el orden de llegada de las mascotas.
+FIFO significa First In, First Out, es decir, primero en entrar, primero en salir.
+
+Esto permite respetar el orden de llegada de las mascotas y organizar los turnos de la recepción.
+
+### Métodos implementados
+
+| Método | Función |
+|---|---|
+| encolar | Agrega un elemento al final. |
+| desencolar | Retira y devuelve el primer elemento. |
+| verFrente | Consulta el primer elemento sin retirarlo. |
+| estaVacia | Comprueba si existen elementos. |
+| tamanio | Devuelve la cantidad de elementos. |
+
+### Casos borde
+
+- Desencolar una cola vacía devuelve `null`.
+- Consultar el frente de una cola vacía devuelve `null`.
+- Al insertar el primer nodo, frente y final apuntan al mismo objeto.
+- Al retirar el último nodo, frente y final quedan en `null`.
+- La cola puede reutilizarse después de quedar vacía.
+
+### Resultados de las pruebas
+
+| Prueba | Resultado |
+|---|---|
+| Cola vacía | OK |
+| Inserción de cinco turnos | OK |
+| Consulta del frente sin retirar elementos | OK |
+| Orden FIFO | OK |
+| Estado final de la cola | OK |
+| Reutilización de la cola | OK |
+
+Orden de llegada:
+
+```text
+Lola → Toby → Mía → Max → Luna
+```
+
+Orden de atención:
+
+```text
+Lola → Toby → Mía → Max → Luna
+```
+
+Todas las pruebas fueron superadas. Se comprobó que las mascotas fueron atendidas en el mismo orden en el que llegaron.
 
 ### Análisis de complejidad
 
@@ -216,39 +365,27 @@ El primer elemento que entra es el primero que sale. Esto permite respetar el or
 | Ver frente | O(1) | O(1) |
 | Consultar tamaño | O(1) | O(1) |
 | Verificar si está vacía | O(1) | O(1) |
+| Insertar n elementos | O(n) | O(n) amortizado |
 | Retirar todos los elementos | O(n) | O(n²) |
 
-### Medición de rendimiento
+La cola enlazada permite retirar el primer nodo modificando la referencia `frente`. No necesita recorrer ni desplazar los demás elementos.
 
-Se utilizaron 100.000 turnos iguales para ambas estructuras y console.time para medir el tiempo de ejecución.
+En un arreglo, `shift()` puede requerir el desplazamiento de los elementos restantes. Al repetir esta operación muchas veces, el trabajo aumenta de manera cuadrática en el modelo convencional.
 
-| Operación | Tiempo obtenido |
-|---|---|
-| Cola - Encolar | Pendiente |
-| Cola - Desencolar | Pendiente |
-| Array - Push | Pendiente |
-| Array - Shift | Pendiente |
-
-### Explicación
-
-La cola enlazada permite retirar el primer nodo modificando la referencia frente. No necesita recorrer ni desplazar los demás elementos.
-
-En un arreglo, shift puede requerir el desplazamiento de los elementos restantes. Al repetir esta operación muchas veces, el trabajo aumenta de manera cuadrática en el modelo convencional.
-
-### Casos borde
-
-- Desencolar una cola vacía devuelve null.
-- Al insertar el primer nodo, frente y final apuntan al mismo objeto.
-- Al retirar el último nodo, frente y final quedan en null.
-- La cola puede reutilizarse después de quedar vacía.
-
-### Aprendizaje
-
-Las estructuras de datos deben seleccionarse de acuerdo con las operaciones que necesita realizar el sistema. Una cola enlazada es apropiada para gestionar turnos siguiendo el principio FIFO.
+Por otro lado, `push()` tiene una complejidad O(1) amortizada porque, aunque normalmente agrega elementos en tiempo constante, ocasionalmente puede necesitar ampliar el espacio de almacenamiento.
 
 ### Medición de rendimiento
 
-Se realizaron pruebas con 100.000 turnos utilizando una cola enlazada y un arreglo tradicional en Node.js sobre Fedora KDE.
+Fecha: 1 de diciembre de 2026.
+
+Entorno de pruebas:
+
+- Sistema operativo: Fedora KDE.
+- Entorno de ejecución: Node.js.
+- Cantidad de turnos: 100.000.
+- Herramienta de medición: `console.time` y `console.timeEnd`.
+
+Se utilizaron los mismos 100.000 turnos para ambas estructuras.
 
 | Operación | Tiempo obtenido |
 |---|---:|
@@ -261,14 +398,32 @@ Se realizaron pruebas con 100.000 turnos utilizando una cola enlazada y un arreg
 
 ### Análisis de resultados
 
-El arreglo fue más rápido al insertar elementos. Sin embargo, al retirar los elementos, la cola enlazada fue aproximadamente 562 veces más rápida.
+El arreglo fue aproximadamente 2,04 veces más rápido al insertar elementos.
 
-Esto sucede porque la cola modifica directamente la referencia al siguiente nodo, mientras que shift puede requerir el desplazamiento de los elementos restantes.
+Sin embargo, al retirar los elementos, la cola enlazada fue aproximadamente 562 veces más rápida.
 
-En esta medición, la cola enlazada redujo el tiempo total de ejecución en aproximadamente un 99,04 %.
+Esto sucede porque la cola modifica directamente la referencia al siguiente nodo, mientras que `shift()` puede requerir el desplazamiento de los elementos restantes.
+
+En esta medición se obtuvieron los siguientes resultados:
+
+- La cola enlazada fue aproximadamente 104 veces más rápida en el proceso completo.
+- El tiempo total se redujo aproximadamente un 99,04 %.
+- La mayor diferencia de rendimiento se presentó durante la extracción de los elementos.
+
+Los tiempos corresponden a una ejecución experimental y pueden variar según el hardware, las optimizaciones del motor de JavaScript y las condiciones del sistema.
 
 ### Conclusión
 
-La cola enlazada es más conveniente para gestionar los turnos de Patitas, debido a que las operaciones de entrada y salida tienen complejidad O(1).
+La cola enlazada es apropiada para gestionar los turnos de Patitas, debido a que las operaciones de entrada y salida tienen complejidad O(1).
 
-Los tiempos corresponden a una ejecución experimental y pueden variar según el hardware, el motor de JavaScript y las condiciones del sistema.
+No todas las estructuras de datos tienen el mismo rendimiento. Su utilidad depende de las operaciones que necesite realizar el sistema.
+
+### Aprendizaje
+
+Aprendí a implementar una cola desde cero reutilizando la clase Nodo y aplicando el principio FIFO.
+
+También comprendí que Big O no representa directamente el tiempo de ejecución, sino cómo crece el trabajo de un algoritmo cuando aumenta la cantidad de datos.
+
+Las pruebas de rendimiento permitieron observar de manera práctica la diferencia entre una operación de tiempo constante y una operación de tiempo lineal.
+
+---
