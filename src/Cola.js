@@ -42,6 +42,28 @@ class Cola {
         return dato;
     }
 
+    // Operaciones inversas para deshacer una atención o una llegada.
+    devolverAlFrente(dato) {
+        const nuevo = new Nodo(dato);
+        nuevo.siguiente = this.frente;
+        this.frente = nuevo;
+        if (this.estaVacia()) this.final = nuevo;
+        this.cantidad++;
+    }
+
+    retirarFinal() {
+        if (this.cantidad <= 1) return this.desencolar();
+        let anterior = this.frente;
+        while (anterior.siguiente !== this.final) {
+            anterior = anterior.siguiente;
+        }
+        const dato = this.final.dato;
+        anterior.siguiente = null;
+        this.final = anterior;
+        this.cantidad--;
+        return dato;
+    }
+
     // Consultar el primer elemento - O(1)
     verFrente() {
         if (this.estaVacia()) {

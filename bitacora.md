@@ -500,3 +500,18 @@ Las pruebas de rendimiento permitieron observar de manera práctica la diferenci
 ## MiniReto 6 — Pila de acciones
 
 Cada operación reciente queda en el tope. Si se apilan llegada y atención en ese orden, primero se desapila atención y luego llegada. Apilar, desapilar, consultar el tope y consultar el tamaño cuestan O(1). Con n acciones se usan O(n) nodos. La pila vacía devuelve null al consultar o retirar.
+
+## MiniReto 7 — Recepción
+
+Se mantienen dos colas FIFO. Se toma el frente de urgencias y, si está vacío, el frente normal. Una urgencia no interrumpe una atención iniciada. Una secuencia continua de urgencias puede retrasar los turnos normales.
+
+Cada acción guarda tipo, turno y minuto. Deshacer una atención retira su fila del reporte y devuelve el turno al frente de su cola. Deshacer una llegada retira el último nodo de su cola. Rehacer reaplica la acción con el minuto original. Una nueva acción descarta la pila de rehacer.
+
+| Acción | Urgentes | Normales | Atendidos |
+|---|---|---|---|
+| Llegan Lola, Toby y luego Mía urgente | Mía | Lola, Toby | — |
+| Atender | — | Lola, Toby | Mía |
+| Deshacer | Mía | Lola, Toby | — |
+| Rehacer | — | Lola, Toby | Mía |
+
+Registrar y atender cuestan O(1) amortizado. Deshacer una llegada cuesta O(n) para localizar al penúltimo nodo. Deshacer una atención y rehacer cuestan O(1) amortizado. El historial de acciones ocupa O(n).
