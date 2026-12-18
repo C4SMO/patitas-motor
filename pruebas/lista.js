@@ -98,4 +98,72 @@ listaFinal.recorrer(dato => {
 assert.equal(recorrido, "ABC");
 
 console.log("Callback: OK");
+// MiniReto 3 - Seis casos borde
+const historial = new ListaEnlazada();
+const esA = dato => dato === "A";
+const esC = dato => dato === "C";
+
+assert.equal(historial.eliminar(esA), null);
+verificar(historial, []);
+console.log("Eliminar en lista vacía: OK");
+
+historial.agregarAlFinal("A");
+verificar(historial, ["A"]);
+assert.equal(historial.eliminar(esA), "A");
+verificar(historial, []);
+console.log("Eliminar el único nodo: OK");
+
+historial.agregarAlFinal("A");
+historial.agregarAlFinal("B");
+historial.agregarAlFinal("C");
+const nodoB = historial.cabeza.siguiente;
+assert.equal(historial.eliminar(esA), "A");
+verificar(historial, ["B", "C"]);
+assert.equal(historial.cabeza, nodoB);
+console.log("Eliminar la cabeza: OK");
+
+assert.equal(historial.eliminar(esC), "C");
+verificar(historial, ["B"]);
+assert.equal(historial.cola, nodoB);
+assert.equal(historial.cola.siguiente, null);
+console.log("Eliminar la cola: OK");
+
+assert.equal(historial.eliminar(esA), null);
+verificar(historial, ["B"]);
+assert.equal(historial.cabeza, nodoB);
+console.log("Eliminar un dato inexistente: OK");
+
+assert.equal(historial.insertarDespuesDe(dato => dato === "B", "C"), true);
+verificar(historial, ["B", "C"]);
+assert.equal(nodoB.siguiente, historial.cola);
+console.log("Insertar después de la cola: OK");
+
+// Dos registros coinciden. Solo se debe modificar el primero.
+const atenciones = new ListaEnlazada();
+const primera = { fecha: "02/02", motivo: "Vacunación" };
+const segunda = { fecha: "20/05", motivo: "Vacunación" };
+const control = { fecha: "15/03", motivo: "Control" };
+const esVacuna = dato => dato.motivo === "Vacunación";
+const esControl = dato => dato.motivo === "Control";
+
+assert.equal(atenciones.buscar(esVacuna), null);
+assert.equal(atenciones.insertarDespuesDe(esVacuna, control), false);
+verificar(atenciones, []);
+atenciones.agregarAlFinal(primera);
+atenciones.agregarAlFinal(segunda);
+const ultima = atenciones.cola;
+assert.equal(atenciones.buscar(esVacuna), primera);
+assert.equal(atenciones.buscar(esControl), null);
+assert.equal(atenciones.insertarDespuesDe(esControl, control), false);
+verificar(atenciones, [primera, segunda]);
+assert.equal(atenciones.insertarDespuesDe(esVacuna, control), true);
+verificar(atenciones, [primera, control, segunda]);
+assert.equal(atenciones.cola, ultima);
+assert.equal(atenciones.eliminar(esControl), control);
+verificar(atenciones, [primera, segunda]);
+assert.equal(atenciones.cola, ultima);
+assert.equal(atenciones.eliminar(esVacuna), primera);
+verificar(atenciones, [segunda]);
+assert.equal(atenciones.buscar(esVacuna), segunda);
+console.log("Búsqueda, inserción intermedia, eliminación y duplicados: OK");
 console.log("\nTodas las pruebas fueron superadas.");

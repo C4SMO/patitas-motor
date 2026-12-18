@@ -233,9 +233,48 @@ También aprendí que los callbacks permiten entregar una función como argument
 
 ---
 
-## MiniReto 3
+## MiniReto 3 — Búsqueda, inserción y eliminación
 
-Pendiente de documentación e implementación verificada.
+### Diagramas previos a la implementación
+
+En los tres ejemplos la lista pasa de tres nodos a dos.
+
+| Nodo eliminado | Antes | Después | Referencias que cambian |
+|---|---|---|---|
+| Cabeza A | cabeza → A → B → C → null | cabeza → B → C → null | La cabeza pasa a B. La cola sigue en C. |
+| Intermedio B | cabeza → A → B → C → null | cabeza → A → C → null | A.siguiente pasa a C. Los extremos se conservan. |
+| Cola C | cabeza → A → B → C → null | cabeza → A → B → null | B.siguiente pasa a null y la cola pasa a B. |
+
+Si se elimina el único nodo, cabeza y cola quedan en `null` y el tamaño baja a cero.
+
+### Operaciones y complejidad
+
+Cada condición recibe el dato del nodo. Se usa la primera coincidencia desde la cabeza. Los tiempos suponen una condición O(1).
+
+| Método | Mejor caso | Peor caso | Resultado si no hay coincidencia |
+|---|---|---|---|
+| buscar | O(1) | O(n) | null |
+| insertarDespuesDe | O(1) | O(n) | false, sin cambios |
+| eliminar | O(1) | O(n) | null, sin cambios |
+
+Buscar devuelve el dato encontrado. Insertar conserva el enlace al resto de la lista, devuelve true y actualiza la cola si corresponde. Eliminar devuelve el dato retirado. Solo una inserción o eliminación exitosa cambia el tamaño. Los tres métodos usan O(1) de espacio auxiliar.
+
+En una lista simplemente enlazada la cola solo conoce su siguiente, que es `null`. Para eliminarla cuando hay varios nodos se necesita el penúltimo nodo. Se recorre desde la cabeza manteniendo las referencias anterior y actual. Cuando actual llega a la cola, anterior pasa a ser la nueva cola y su siguiente queda en `null`. Hallar el anterior cuesta O(n) y cambiar los enlaces cuesta O(1).
+
+### Pruebas con `node pruebas/lista.js`
+
+| Caso | Datos finales | Cabeza | Cola | Tamaño |
+|---|---|---|---|---|
+| Eliminar en vacío | [] | null | null | 0 |
+| Eliminar el único nodo A | [] | null | null | 0 |
+| Eliminar A de [A, B, C] | [B, C] | B | C | 2 |
+| Eliminar C de [B, C] | [B] | B | B | 1 |
+| Eliminar A de [B] | [B] | B | B | 1 |
+| Insertar C después de B en [B] | [B, C] | B | C | 2 |
+
+Los seis casos pasaron. Se verificaron el orden, el número real de nodos, los extremos y el enlace final a null. También se comprobó que al insertar y retirar un control entre dos vacunaciones se conserva la segunda y que buscar y eliminar seleccionan la primera coincidencia.
+
+Se utilizó IA para preparar los diagramas, implementar los métodos, escribir y ejecutar las pruebas y documentar los resultados.
 
 ---
 
