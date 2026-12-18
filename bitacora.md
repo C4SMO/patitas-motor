@@ -496,3 +496,7 @@ También comprendí que Big O no representa directamente el tiempo de ejecución
 Las pruebas de rendimiento permitieron observar de manera práctica la diferencia entre una operación de tiempo constante y una operación de tiempo lineal.
 
 ---
+
+## MiniReto 6 — Pila de acciones
+
+Cada operación reciente queda en el tope. Si se apilan llegada y atención en ese orden, primero se desapila atención y luego llegada. Apilar, desapilar, consultar el tope y consultar el tamaño cuestan O(1). Con n acciones se usan O(n) nodos. La pila vacía devuelve null al consultar o retirar.

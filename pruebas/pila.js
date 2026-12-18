@@ -1,0 +1,14 @@
+const assert = require("node:assert/strict");
+const Pila = require("../src/Pila");
+const pila = new Pila();
+assert.equal(pila.desapilar(), null);
+assert.equal(pila.verTope(), null);
+pila.apilar("llegada");
+pila.apilar("atención");
+assert.equal(pila.verTope(), "atención");
+assert.equal(pila.tamanio(), 2);
+assert.equal(pila.desapilar(), "atención");
+assert.equal(pila.desapilar(), "llegada");
+assert.equal(pila.estaVacia(), true);
+assert.equal(pila.tamanio(), 0);
+console.log("Pila LIFO: OK");
