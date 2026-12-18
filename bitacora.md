@@ -278,9 +278,39 @@ Se utilizó IA para preparar los diagramas, implementar los métodos, escribir y
 
 ---
 
-## MiniReto 4
+## MiniReto 4 — Registro clínico v0.1
 
-Pendiente de documentación e implementación verificada.
+Cada nombre identifica una lista en un Map. Al registrar una atención se crea la lista si hace falta y se agrega el dato al final. La carga sigue el orden cronológico de la tabla. El reporte suma los costos con `recorrer` y consulta el tamaño almacenado.
+
+### Última vacunación
+
+`buscar` devuelve la primera coincidencia. Para encontrar la vacunación más reciente, se recorre el historial y se agrega cada dato al inicio de una lista temporal. Así se puede aplicar `buscar` desde la atención más nueva sin índices ni cambios en el historial original. Se asume que el motivo de una vacuna contiene la palabra «vacunación». El proceso usa O(n) de tiempo y O(n) de espacio adicional por historial con n atenciones.
+
+### Lista simplemente enlazada y arreglo de JavaScript
+
+Se compara una lista con cabeza y cola con un arreglo denso de n datos. Se supone que evaluar la condición cuesta O(1). La tabla indica el peor caso salvo donde se señala el costo amortizado.
+
+| Operación | Lista enlazada | Arreglo | Motivo |
+|---|---|---|---|
+| Agregar al final | O(1) | O(1) amortizado | La lista usa la cola. Un push que requiera ampliar el almacenamiento puede costar O(n). |
+| Agregar al inicio | O(1) | O(n) | Cambiar la cabeza es constante. Unshift desplaza los elementos. |
+| Acceder a la atención número k | O(k), hasta O(n) | O(1) | Desde la cabeza se siguen k − 1 enlaces. En el arreglo se accede por posición. |
+| Buscar por condición | O(n) | O(n) | Puede ser necesario revisar todos los datos. |
+| Eliminar la primera atención | O(1) | O(n) | La lista avanza la cabeza. Shift desplaza los elementos restantes en el modelo de arreglo denso. |
+
+Si se elimina la primera coincidencia de una condición arbitraria, encontrarla puede costar O(n) en ambas estructuras.
+
+### Resultados del reporte y las pruebas
+
+| Mascota | Atenciones | Total | Última vacunación |
+|---|---:|---:|---|
+| Lola | 3 | $275.000 | 02/02 |
+| Toby | 3 | $265.000 | 05/04 |
+| Mía | 2 | $280.000 | sin registro |
+
+Al ejecutar `node pruebas/registro.js` se verificaron el orden de fechas, los totales y el control de costo cero. En una prueba independiente de los datos del reporte se agregó a Lola un refuerzo del 12/06 y un control del 20/06. La búsqueda devolvió el refuerzo y preservó el orden del historial.
+
+Se utilizó IA para implementar el registro y el reporte, preparar y ejecutar pruebas y documentar la comparación.
 
 ---
 

@@ -1,10 +1,11 @@
 {
   "name": "patitas-motor",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "0.1.0",
+  "description": "Registro clínico y reporte de historiales de Patitas",
+  "main": "src/RegistroClinico.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/reporte.js",
+    "test": "node pruebas/nodos.js && node pruebas/lista.js && node pruebas/registro.js && node pruebas/cola.js"
   },
   "keywords": [],
   "author": "",
