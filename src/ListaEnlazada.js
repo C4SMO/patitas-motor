@@ -108,6 +108,36 @@ class ListaEnlazada {
         }
     }
 
+    contarRecursivo(nodo = this.cabeza) {
+        if (nodo === null) return 0;
+        return 1 + this.contarRecursivo(nodo.siguiente);
+    }
+
+    buscarRecursivo(condicion, nodo = this.cabeza) {
+        if (nodo === null) return null;
+        if (condicion(nodo.dato)) return nodo.dato;
+        return this.buscarRecursivo(condicion, nodo.siguiente);
+    }
+
+    recorrerInverso(callback, nodo = this.cabeza) {
+        if (nodo === null) return;
+        this.recorrerInverso(callback, nodo.siguiente);
+        callback(nodo.dato);
+    }
+
+    sumarRecursivo(valor, traza = () => {}, nodo = this.cabeza, nivel = 0) {
+        if (nodo === null) {
+            traza(nivel, "base null = 0");
+            return 0;
+        }
+        const actual = valor(nodo.dato);
+        traza(nivel, "entra " + actual);
+        const resto = this.sumarRecursivo(valor, traza, nodo.siguiente, nivel + 1);
+        const total = actual + resto;
+        traza(nivel, "sale " + actual + " + " + resto + " = " + total);
+        return total;
+    }
+
     // Convertir a arreglo - O(n)
     aArreglo() {
         const resultado = [];

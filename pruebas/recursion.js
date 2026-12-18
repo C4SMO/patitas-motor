@@ -1,0 +1,26 @@
+const assert = require("node:assert/strict");
+const ListaEnlazada = require("../src/ListaEnlazada");
+const { cargarDatos } = require("../src/reporte");
+const vacia = new ListaEnlazada();
+const costo = dato => dato.costo;
+assert.equal(vacia.contarRecursivo(), 0);
+assert.equal(vacia.sumarRecursivo(costo), 0);
+assert.equal(vacia.buscarRecursivo(() => true), null);
+vacia.recorrerInverso(() => assert.fail());
+vacia.agregarAlFinal({ costo: 0 });
+assert.equal(vacia.contarRecursivo(), 1);
+assert.equal(vacia.sumarRecursivo(costo), 0);
+
+const lista = cargarDatos().historiales.get("Lola");
+const antes = lista.aArreglo();
+const inverso = [];
+const traza = [];
+lista.recorrerInverso(dato => inverso.push(dato));
+assert.deepEqual(inverso, [...antes].reverse());
+assert.equal(lista.contarRecursivo(), 3);
+assert.equal(lista.buscarRecursivo(d => d.costo === 40000), antes[1]);
+assert.equal(lista.buscarRecursivo(d => d.costo < 0), null);
+assert.equal(lista.sumarRecursivo(costo, (nivel, texto) => traza.push([nivel, texto])), 275000);
+assert.deepEqual(traza.map(t => t[0]), [0, 1, 2, 3, 2, 1, 0]);
+assert.deepEqual(lista.aArreglo(), antes);
+console.log("Lista recursiva y pila de llamadas: OK");
