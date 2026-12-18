@@ -529,3 +529,67 @@ Simulación de ejemplo con un puesto de atención. La espera es el minuto de ini
 | Luna | Normal | 6 | 25 | 19 |
 
 Se deshizo y se rehízo la atención de Max. Aparece una sola vez. Las cinco esperas suman 58 minutos. El promedio general es 11,6 minutos, el de urgencias es 3 y el de turnos normales es 17,33 aproximadamente. La espera máxima es 19. Construir el reporte requiere O(n) tiempo y O(n) espacio para las filas.
+
+## Día 3 — Recursión v1.0
+
+### Catálogo de servicios
+
+El catálogo de ejemplo agrupa cinco servicios de la tabla clínica. Cada categoría contiene hijos. El caso base es un servicio sin hijos definidos, incluso si cuesta cero. Una categoría vacía devuelve cero servicios. El recorrido en profundidad visita las hojas de izquierda a derecha y devuelve el número de servicios. La búsqueda termina en la primera coincidencia. La suma incluye cada precio una vez.
+
+Para n nodos y altura h, las tres operaciones toman O(n) tiempo en el peor caso y O(h) espacio de pila, con trabajo constante por visita y sin contar la impresión. La sangría aumenta con cada llamada anidada. El retorno de Cirugía aporta dos hojas al subtotal de Procedimientos.
+
+### Lista enlazada
+
+Al llegar a null, contar y sumar devuelven cero, buscar devuelve null y el recorrido inverso termina. Cada llamada recibe el siguiente nodo. En el retorno se suma el valor pendiente o se ejecuta el callback del recorrido inverso. Buscar puede terminar antes. Las cuatro operaciones cuestan O(n) tiempo y O(n) pila en el peor caso con callbacks constantes. La lista conserva sus enlaces. Para listas muy largas conviene usar los métodos iterativos porque la profundidad de la pila es limitada.
+
+### Trazas obtenidas con node src/recursion.js
+
+La suma de Lola baja tres niveles hasta null y vuelve con los subtotales 150000, 190000 y 275000. La traza del catálogo devuelve cantidades de servicios, no precios.
+
+```text
+Catálogo | Entradas y retornos de la pila de llamadas
+entra Patitas
+  entra Prevención
+    entra Vacunación anual
+    Precio COP 85000
+    sale Vacunación anual = 1
+    entra Control de peso
+    Precio COP 40000
+    sale Control de peso = 1
+  sale Prevención = 2
+  entra Procedimientos
+    entra Limpieza dental
+    Precio COP 150000
+    sale Limpieza dental = 1
+    entra Cirugía
+      entra Esterilización
+      Precio COP 280000
+      sale Esterilización = 1
+      entra Control posquirúrgico
+      Precio COP 0
+      sale Control posquirúrgico = 1
+    sale Cirugía = 2
+  sale Procedimientos = 3
+sale Patitas = 5
+Servicios: 5 | Suma de precios COP: 555000
+Búsqueda: Esterilización
+
+Historial de Lola | Suma recursiva de costos
+entra 85000
+  entra 40000
+    entra 150000
+      base null = 0
+    sale 150000 + 0 = 150000
+  sale 40000 + 150000 = 190000
+sale 85000 + 190000 = 275000
+Atenciones: 3 | Total COP: 275000
+Control de peso: 15/03
+Recorrido inverso
+20/05 Limpieza dental
+15/03 Control de peso
+02/02 Vacunación anual
+```
+
+### Apoyo de IA
+
+Se usó IA para desarrollar y comprobar la simulación, los ejemplos recursivos, las trazas y la documentación de los días 2 y 3. Los horarios y el catálogo se eligieron como ejemplos a partir del resumen semanal.
