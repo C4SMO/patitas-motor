@@ -36,3 +36,11 @@ assert.deepEqual(r.atendidos.map(a => a.mascota), ["Mía", "Max", "Lola", "Toby"
 assert.deepEqual(r.atendidos.map(a => a.espera), [1, 2, 10, 11, 4]);
 assert.equal(r.siguiente(), null);
 console.log("Prioridad, FIFO, deshacer, rehacer y cambio de secuencia: OK");
+
+const { simular, resumen } = require("../src/simulacion");
+const { atendidos } = simular();
+assert.deepEqual(atendidos.map(t => t.espera), [1, 5, 15, 18, 19]);
+assert.deepEqual(resumen(atendidos), { cantidad: 5, promedio: 11.6, maxima: 19 });
+assert.equal(resumen(atendidos.filter(t => t.urgente)).promedio, 3);
+assert.equal(resumen([]).promedio, 0);
+console.log("Reporte de espera: OK");

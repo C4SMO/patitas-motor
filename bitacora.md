@@ -515,3 +515,17 @@ Cada acción guarda tipo, turno y minuto. Deshacer una atención retira su fila 
 | Rehacer | — | Lola, Toby | Mía |
 
 Registrar y atender cuestan O(1) amortizado. Deshacer una llegada cuesta O(n) para localizar al penúltimo nodo. Deshacer una atención y rehacer cuestan O(1) amortizado. El historial de acciones ocupa O(n).
+
+## MiniReto 8 — Reporte de espera v0.2
+
+Simulación de ejemplo con un puesto de atención. La espera es el minuto de inicio menos el minuto de llegada. El reloj parte de cero. Los tiempos se eligieron para probar la prioridad y no representan datos reales.
+
+| Mascota | Turno | Llegada | Inicio | Espera en minutos |
+|---|---|---:|---:|---:|
+| Mía | Urgente | 3 | 4 | 1 |
+| Max | Urgente | 5 | 10 | 5 |
+| Lola | Normal | 0 | 15 | 15 |
+| Toby | Normal | 2 | 20 | 18 |
+| Luna | Normal | 6 | 25 | 19 |
+
+Se deshizo y se rehízo la atención de Max. Aparece una sola vez. Las cinco esperas suman 58 minutos. El promedio general es 11,6 minutos, el de urgencias es 3 y el de turnos normales es 17,33 aproximadamente. La espera máxima es 19. Construir el reporte requiere O(n) tiempo y O(n) espacio para las filas.

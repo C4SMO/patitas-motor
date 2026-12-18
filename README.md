@@ -1,4 +1,4 @@
-# Patitas Motor v0.1
+# Patitas Motor v0.2
 
 Motor en JavaScript para consultar las atenciones veterinarias de Lola, Toby y Mía. Cada mascota tiene una lista independiente. El reporte muestra las atenciones en orden de registro, el costo total y la fecha de la última vacunación.
 
@@ -32,3 +32,7 @@ npm test
 ```
 
 Para revisar únicamente el registro clínico, ejecuta `node pruebas/registro.js`. La medición de rendimiento de la cola se ejecuta por separado con `node pruebas/rendimientoCola.js`. Consulta los diagramas y las complejidades en [bitacora.md](bitacora.md).
+
+## Día 2 · Recepción v0.2
+
+Ejecuta `node src/simulacion.js` para ver las dos colas FIFO, la prioridad de urgencias, las dos pilas de deshacer y rehacer y el reporte de espera en minutos. Los horarios son de ejemplo.

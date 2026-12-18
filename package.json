@@ -1,11 +1,12 @@
 {
   "name": "patitas-motor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Registro clínico y reporte de historiales de Patitas",
   "main": "src/RegistroClinico.js",
   "scripts": {
     "start": "node src/reporte.js",
-    "test": "node pruebas/nodos.js && node pruebas/lista.js && node pruebas/registro.js && node pruebas/cola.js"
+    "test": "node pruebas/nodos.js && node pruebas/lista.js && node pruebas/registro.js && node pruebas/cola.js && node pruebas/pila.js && node pruebas/recepcion.js",
+    "recepcion": "node src/simulacion.js"
   },
   "keywords": [],
   "author": "",
